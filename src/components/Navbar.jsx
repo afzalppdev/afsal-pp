@@ -10,7 +10,7 @@ const navItems = [
   { name: 'Contact', href: '#contact' },
 ];
 
-const Navbar = () => {
+const Navbar = ({ onProjectClick }) => {
   const [active, setActive] = useState('Home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -51,7 +51,7 @@ const Navbar = () => {
               <a 
                 key={item.name} 
                 href={item.href}
-                onClick={() => { setActive(item.name); setMobileMenuOpen(false); }}
+                onClick={() => { setActive(item.name); setMobileMenuOpen(false); if (item.name === 'Projects' && onProjectClick) onProjectClick(); }}
                 className={`${active === item.name ? 'hand-circle px-6 py-2' : ''}`}
               >
                 {item.name}
@@ -72,7 +72,7 @@ const Navbar = () => {
           <div key={item.name} className="flex flex-col items-center">
             <a 
               href={item.href}
-              onClick={() => setActive(item.name)}
+              onClick={() => { setActive(item.name); if (item.name === 'Projects' && onProjectClick) onProjectClick(); }}
               className={`font-hand text-xl transition-all duration-300 whitespace-nowrap ${active === item.name ? 'hand-circle px-5 py-1 -rotate-2' : 'hover:scale-110 hover:-translate-y-1'}`}
             >
               {item.name}

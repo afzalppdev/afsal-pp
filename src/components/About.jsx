@@ -9,8 +9,16 @@ const About = () => {
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.6 }}
       >
-        <h2 className="hand-heading mb-8">about me</h2>
-        
+        <motion.h2 
+          className="hand-heading mb-8"
+          initial={{ opacity: 0, scale: 0.5 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, type: 'spring', bounce: 0.4 }}
+        >
+          about me
+        </motion.h2>
+
         <div className="max-w-2xl font-sans text-lg text-portfolio-text/80 leading-relaxed space-y-6">
           <p>
             I'm an AI Developer Intern passionate about building smart and useful

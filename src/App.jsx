@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -7,6 +7,8 @@ import Skills from './components/Skills';
 import Contact from './components/Contact';
 
 function App() {
+  const [projectAnimKey, setProjectAnimKey] = useState(0);
+
   // Smooth scroll behavior for internal links
   useEffect(() => {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -22,11 +24,11 @@ function App() {
 
   return (
     <div className="flex min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 gap-8 relative overflow-hidden">
-      <Navbar />
+      <Navbar onProjectClick={() => setProjectAnimKey(prev => prev + 1)} />
       <main className="flex-1 flex flex-col gap-32 lg:ml-[200px] w-full pt-20 lg:pt-0">
-        <Hero />
+        <Hero onProjectClick={() => setProjectAnimKey(prev => prev + 1)} />
         <About />
-        <Projects />
+        <Projects animKey={projectAnimKey} />
         <Skills />
         <Contact />
       </main>
